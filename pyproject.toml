@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thin-airfoil-theory"
+version = "0.1.0"
+description = "Lift, quarter-chord moment and flap effectiveness for NACA mean lines"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23"]
+
+[project.optional-dependencies]
+notebook = ["matplotlib>=3.6", "jupyterlab>=4"]
+
+[tool.setuptools.packages.find]
+where = ["python"]
+include = ["thin_airfoil"]
