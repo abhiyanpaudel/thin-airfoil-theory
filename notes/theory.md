@@ -27,7 +27,7 @@ $$
 \frac{\gamma(\xi)}{X-\xi}\,d\xi=\alpha-Z'(X).
 $$
 
-The cosine substitution clusters stations near both ends. Glauert’s expansion enforces zero trailing-edge sheet strength. See Katz and Plotkin, §5.3, Eqs. (5.45), (5.47)–(5.52), and Drela, Eqs. (D.24) and (D.27).
+The cosine substitution clusters stations near both ends. Glauert’s expansion enforces zero trailing-edge sheet strength. See Katz and Plotkin, §5.3, pp. 104–106, Figs. 5.9–5.10, Eqs. (5.45), (5.47)–(5.52). Drela gives the tangency condition and cosine expansion in §D.2, pp. 254–255, Fig. D.4 and Eqs. (D.21), (D.24) and (D.27).
 
 $$
 A_0=\alpha-\frac{1}{\pi}\int_0^\pi Z'\,d\theta,\qquad
@@ -49,7 +49,7 @@ Evaluate at the interval ends, splitting at $\arccos(1-2p)$. [Python](../python/
 
 ## 3. Pressure, lift and moment
 
-Linearized Bernoulli gives the pressure jump, lower surface minus upper surface. The first-order model gives the difference directly. Dividing it into two absolute surface pressures would require additional information.
+Linearized Bernoulli gives the pressure jump, lower surface minus upper surface (Katz and Plotkin, §5.2, p. 103, Eq. (5.43)). The first-order model gives the difference directly. Dividing it into two absolute surface pressures would require additional information.
 
 $$
 \Delta C_p=\frac{2\gamma}{U},\qquad
@@ -69,7 +69,7 @@ cl = np.pi*(2*A[0]+A[1])
 cm = np.pi*(A[2]-A[1])/4
 ~~~
 
-These are Katz and Plotkin, Eqs. (5.62) and (5.70), and Drela, Eqs. (D.33) and (D.38). Terms above $A_2$ change the loading distribution while leaving both integrals unchanged. Only $A_0$ changes with incidence. For a target lift, use $\alpha=\alpha_{L=0}+c_l/(2\pi)$.
+For lift see Katz and Plotkin, §5.4, p. 109, Eq. (5.62). For the quarter-chord moment see p. 110, Eq. (5.70). Drela gives both in §D.3, p. 256, Eqs. (D.33) and (D.38). Terms above $A_2$ change the loading distribution while leaving both integrals unchanged. Only $A_0$ changes with incidence. For a target lift, use $\alpha=\alpha_{L=0}+c_l/(2\pi)$.
 
 At the nose $\cot(\theta/2)$ diverges when $A_0\ne0$. The integral remains finite because the Jacobian tends to zero. Both implementations sample interior midpoints in $\theta$ for numerical integration.
 
@@ -89,7 +89,7 @@ $$
 \Delta c_{m,c/4}=\delta\left(\frac{\sin 2h}{4}-\frac{\sin h}{2}\right).
 $$
 
-See Katz and Plotkin, §5.4, Example 3, pp. 113–114, Eqs. (5.90)–(5.96). Holding lift fixed offsets the first increment by reducing incidence. The moment increment remains. The ideal hinge has a slope discontinuity. A finite series smooths the local singularity, so a peak near the hinge is sensitive to truncation.
+See Katz and Plotkin, §5.4, Example 3, pp. 113–114, Fig. 5.15 and Eqs. (5.90a)–(5.96). The lift and quarter-chord moment increments are Eqs. (5.94) and (5.96). Holding lift fixed offsets the first increment by reducing incidence. The moment increment remains. The ideal hinge has a slope discontinuity. A finite series smooths the local singularity, so a peak near the hinge is sensitive to truncation.
 
 ## Checks
 
@@ -99,7 +99,7 @@ See Katz and Plotkin, §5.4, Example 3, pp. 113–114, Eqs. (5.90)–(5.96). Hol
 | NACA 2412 | 2.48221° | −0.05312 | 0.49753 |
 | NACA 4412 | 0.40497° | −0.10624 | 0.49489 |
 
-No flap is applied. The last column uses [the discrete-vortex solver](https://github.com/abhiyanpaudel/discrete-vortex-method/blob/7aeb3783619b07b0016c01403288bdfe96bed79d/python/discrete_vortex_method/dvm.py), with vortices on the actual mean line. It uses panel normals and trigonometric velocity components. The analytical model linearizes the boundary condition on the chord. This is a numerical comparison, not experimental validation.
+No flap is applied. The last column uses [the discrete-vortex solver](https://github.com/abhiyanpaudel/discrete-vortex-method/blob/7aeb3783619b07b0016c01403288bdfe96bed79d/python/discrete_vortex_method/dvm.py), with vortices on the actual mean line. It uses panel normals and trigonometric velocity components. The analytical model linearizes the boundary condition on the chord. This comparison checks consistency between the two models. It does not establish experimental accuracy.
 
 To reproduce the last column, install the linked solver's Python package alongside this one.
 
@@ -116,7 +116,9 @@ for code in ('0012', '2412', '4412'):
 
 ## References
 
-1. J. Katz and A. Plotkin, [*Low-Speed Aerodynamics*](https://doi.org/10.1017/CBO9780511810329.007), 2nd ed., Cambridge University Press, 2001, Chapter 5, §§5.2–5.5. The flat plate, parabola and flap are the three examples in §5.4.
+Page numbers refer to the printed editions. The figures in the notebook come from the calculations above.
+
+1. J. Katz and A. Plotkin, [*Low-Speed Aerodynamics*](https://doi.org/10.1017/CBO9780511810329.007), 2nd ed., Cambridge University Press, 2001, Chapter 5, §§5.2–5.5. In §5.4, Example 1 covers the flat plate (pp. 110–111), Example 2 covers parabolic camber (pp. 112–113) and Example 3 covers the flap (pp. 113–114).
 2. M. Drela, [*Flight Vehicle Aerodynamics*](https://mitpress.mit.edu/9780262526449/flight-vehicle-aerodynamics/), MIT Press, 2014, Appendix D, §§D.1–D.3, pp. 251–256. Only the first-order lifting solution is used here.
 3. D. Darmofal, [Thin Airfoil Theory Summary](https://ocw.mit.edu/courses/16-100-aerodynamics-fall-2005/19168f669a6d0bcec410ea96ae34ad50_2thinairfoil.pdf), MIT OpenCourseWare, 16.100 Aerodynamics, Fall 2005. See also [Lecture 16](https://ocw.mit.edu/courses/16-100-aerodynamics-fall-2005/ff4a132896f0cf896b9f82929a55a40a_16100lectre16_cg.pdf) on the panel-method connection.
 4. [Fluids, Lecture 3](https://web.mit.edu/16.unified/www/SPRING/fluids/Spring2008/LectureNotes/f03.pdf), MIT Unified Engineering, on cambered sections, and [Thin Airfoil Theory](https://www3.nd.edu/~atassi/Teaching/ame%2060639/Notes/thinair.pdf), University of Notre Dame, for the vortex-sheet formulation.
